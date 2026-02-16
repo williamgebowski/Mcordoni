@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cores do tema de madeira premium */
+    --wood-primary: 30 30% 42%;
+    --wood-secondary: 32 25% 53%;
+    --wood-dark: 28 24% 29%;
+    --wood-light: 32 20% 65%;
+
+    --background: 40 14% 96%;
+    --foreground: 0 0% 24%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 24%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 24%;
+    --primary: 30 30% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 12% 90%;
+    --secondary-foreground: 0 0% 24%;
+    --muted: 36 12% 90%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 43 45% 59%;
+    --accent-foreground: 0 0% 24%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 36 12% 85%;
+    --input: 36 12% 85%;
+    --ring: 30 30% 42%;
+    --radius: 0.5rem;
+
+    /* Loader premium (somente tokens; HSL) */
+    --lux-bg: 240 6% 6%;
+    --lux-fg: 40 14% 96%;
+    --lux-muted: 40 7% 68%;
+    --lux-gold: 43 45% 59%;
+    --lux-panel: 240 6% 8%;
+    --lux-line: 40 6% 22%;
+
+    /* textura (data-uri) */
+    --lux-noise: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+
+    /* Easing functions */
+    --ease-wood-grain: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-precision: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-reveal: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-spring: cubic-bezier(0.68, -0.15, 0.265, 1.15);
+    --ease-dramatic: cubic-bezier(0.7, 0, 0.3, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-accent {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+@layer components {
+  /* Botão primário com efeito de brilho */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white bg-[#8B6F4E] rounded overflow-hidden transition-all duration-300;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+    transition: transform 0.6s var(--ease-wood-grain);
+  }
+  
+  .btn-primary:hover::before {
+    @apply translate-x-full;
+  }
+  
+  .btn-primary:hover {
+    @apply bg-[#5C4A3A] shadow-lg;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(139, 111, 78, 0.3);
+  }
+  
+  /* Botão secundário */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-semibold uppercase tracking-wider border-2 border-[#8B6F4E] text-[#8B6F4E] rounded transition-all duration-300;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-[#8B6F4E] text-white;
+    transform: translateY(-2px);
+  }
+  
+  /* Card de ambiente */
+  .card-environment {
+    @apply relative overflow-hidden rounded-lg cursor-pointer;
+    transition: transform 0.5s var(--ease-spring), box-shadow 0.5s ease;
+  }
+  
+  .card-environment:hover {
+    transform: translateY(-10px) translateZ(40px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  }
+  
+  .card-environment .card-image {
+    transition: transform 0.6s var(--ease-wood-grain);
+  }
+  
+  .card-environment:hover .card-image {
+    transform: scale(1.08);
+  }
+  
+  .card-environment .card-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent;
+    transition: opacity 0.4s ease;
+  }
+  
+  /* Input fields com profundidade */
+  .input-field {
+    @apply w-full px-4 py-4 bg-white border border-[#D4CFC4] rounded-lg text-[#3D3D3D] placeholder:text-[#9B9B9B] transition-all duration-300;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05),
+                inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+  }
+  
+  .input-field:focus {
+    @apply border-[#8B6F4E] outline-none;
+    box-shadow: 0 5px 15px rgba(139, 111, 78, 0.15),
+                inset 0 0 0 2px rgba(139, 111, 78, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  /* Seção com padding padrão */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+  
+  /* Container com largura máxima */
+  .container-custom {
+    @apply w-full px-4 sm:px-6 lg:px-8 xl:px-12 mx-auto;
+    max-width: 1400px;
+  }
+  
+  /* Label de seção */
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-[#8B6F4E] mb-4;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  /* Título de seção */
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-6xl text-[#2C2C2C] leading-tight;
+  }
+  
+  /* Texto de corpo */
+  .body-text {
+    @apply text-base leading-relaxed text-[#6B6B6B];
+  }
+  
+  /* Efeito de vidro */
+  .glass {
+    @apply bg-white/90 backdrop-blur-xl;
+  }
+  
+  /* Animação de fade in up */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s var(--ease-reveal) forwards;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Animação de clip reveal */
+  .animate-clip-reveal {
+    animation: clipReveal 1s var(--ease-dramatic) forwards;
+  }
+  
+  @keyframes clipReveal {
+    from {
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(40px);
+    }
+    to {
+      clip-path: inset(0);
+      transform: translateY(0);
+    }
+  }
+  
+  /* Shimmer effect */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 8s infinite;
+  }
+  
+  @keyframes shimmer {
+    0%, 100% { left: -100%; }
+    50% { left: 100%; }
+  }
+  
+  /* Wood grain texture overlay */
+  .wood-texture {
+    position: relative;
+  }
+  
+  .wood-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}
+
+@layer utilities {
+  /* Parallax layers */
+  .parallax-slow {
+    will-change: transform;
+  }
+  
+  .parallax-fast {
+    will-change: transform;
+  }
+  
+  /* GPU acceleration */
+  .gpu-accelerate {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  /* Text shadow sutil */
+  .text-shadow-soft {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Gradient de texto */
+  .text-gradient {
+    background: linear-gradient(135deg, #8B6F4E 0%, #5C4A3A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Scrollbar customizada */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #F5F5F0;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #D4CFC4;
+    border-radius: 4px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #8B6F4E;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
